@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshini | Embedded, IoT and Power Systems</title>
+<meta name="description" content="Portfolio of Harshini, EEE student building embedded, IoT and power systems projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--paper:#0E1330;--ink:#E8ECFF;--mask:#4FD6C8;--pad:#F2B84B;--sig:#FF6FA5;--x:70%;--y:35%}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hw{color:var(--mask);opacity:.2}
+.sw>div{will-change:transform}
+.ring{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px;border:1.5px solid var(--sig);border-radius:50%;pointer-events:none;z-index:6;opacity:0;transition:width .25s,height .25s,margin .25s}
+.ring.big{width:76px;height:76px;margin:-38px}
+@media(hover:none){.ring{display:none}}
+.sw{font:13px/1.55 "Fira Code",ui-monospace,monospace;color:var(--sig);white-space:pre;overflow:hidden;opacity:.75;
+ -webkit-mask-image:radial-gradient(circle var(--r,190px) at var(--x) var(--y),#000 35%,transparent 100%);
+ mask-image:radial-gradient(circle var(--r,190px) at var(--x) var(--y),#000 35%,transparent 100%)}
+main,footer{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 24px 0 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--paper);padding:8px;z-index:9}
+
+/* bus nav */
+nav{position:fixed;z-index:5;left:22px;top:50%;transform:translateY(-50%)}
+nav ul{list-style:none;padding:0;position:relative}
+nav ul::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--ink);opacity:.35}
+nav ul::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:calc((100% - 12px)*var(--p,0));background:var(--sig)}
+nav a{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 13px "Fira Code",monospace;padding:9px 0;opacity:.6}
+nav a::before{content:"";width:12px;height:12px;border:2px solid var(--ink);background:var(--paper);border-radius:50%;flex:none;position:relative}
+nav a.on{opacity:1}nav a.on::before{background:var(--sig);border-color:var(--sig)}
+nav a span{background:rgba(14,19,48,.85);padding:0 6px}
+
+section{padding:96px 0 40px;scroll-margin-top:10px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+h1,h2,h3,.tag{font-family:Syne,"DM Sans",sans-serif}
+h1{animation:boot 1.2s linear both;font-weight:800;font-size:clamp(52px,12.5vw,136px);line-height:.95;letter-spacing:-.03em}
+.tag{font-weight:700;font-size:clamp(20px,3vw,30px);max-width:24ch;margin:26px 0 12px;line-height:1.25;font-weight:500}
+.sub{max-width:52ch;opacity:.85}
+.role{font:500 15px "Fira Code",monospace;color:var(--mask);min-height:1.7em;margin-bottom:10px}
+.role::after{content:"\2588";color:var(--sig);margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes boot{0%{opacity:0}8%{opacity:.9}14%{opacity:.1}26%{opacity:1}38%{opacity:.35}50%{opacity:1}62%{opacity:.7}100%{opacity:1}}
+.hint{margin-top:34px;font:400 13px "Fira Code",monospace}
+::selection{background:var(--sig);color:var(--paper)}
+.hint b{color:var(--mask)}.hint i{color:var(--sig);font-style:normal;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:12px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.btn{border-radius:999px}.btn:hover{background:var(--sig);border-color:var(--sig);color:var(--paper)}
+
+h2{font-weight:800;font-size:clamp(34px,6vw,56px);letter-spacing:-.03em;margin-bottom:8px}
+.lead{margin-bottom:34px;max-width:56ch}
+
+/* projects: each is a chip with a hardware half and a software half */
+.chip{position:relative;background:rgba(18,24,60,.88);border:1.5px solid rgba(232,236,255,.35);border-radius:14px;box-shadow:0 0 28px rgba(79,214,200,.12);margin:0 0 36px 8px;padding:24px 26px}
+.chip::before{content:"";position:absolute;left:-10px;top:14px;bottom:14px;width:8px;
+ background:repeating-linear-gradient(to bottom,var(--pad) 0 10px,transparent 10px 22px)}
+.chip h3{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.chip{transition:border-color .2s,box-shadow .2s}.chip:hover{border-color:var(--mask);box-shadow:0 0 38px rgba(79,214,200,.3)}
+.event{font:400 13px "Fira Code",monospace;color:var(--mask);margin:2px 0 10px}
+.halves{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;position:relative}
+.halves::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px dashed var(--ink);opacity:.4}
+.halves::after{content:"";position:absolute;left:calc(50% - 6px);top:-6px;width:12px;height:12px;border-radius:50%;background:var(--pad)}
+.halves div{padding:6px 22px 0 0}.halves div+div{padding:6px 0 0 22px}
+.halves small{display:block;font:500 13px "Fira Code",monospace;margin-bottom:4px}
+.halves div:first-child small{color:var(--mask)}.halves div+div small{color:var(--sig)}
+
+/* experience + skills */
+.row{background:rgba(18,24,60,.88);border-left:6px solid var(--pad);padding:14px 20px;margin-bottom:14px;max-width:640px}
+.row b{font-weight:800}.row span{display:block;opacity:.85}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px}
+.skills div{background:rgba(18,24,60,.88);padding:16px 20px;border-top:5px solid var(--mask)}
+.skills div+div{border-top-color:var(--sig)}
+.skills h3{font-size:20px;margin-bottom:6px}
+.skills p{font:400 14px/1.8 "Fira Code",monospace}
+
+.links{display:flex;flex-direction:column;gap:6px;font-size:22px;font-weight:800}
+.links a{width:max-content;background:rgba(18,24,60,.88);padding:2px 8px}
+.links a:hover{color:var(--sig)}
+footer{padding:60px 24px 40px;font:400 13px "Fira Code",monospace;opacity:.7}
+
+@media(min-width:960px){main,footer{margin-left:max(150px,calc(50% - 480px))}}
+@media(max-width:959px){
+ nav{top:0;left:0;right:0;transform:none;background:rgba(14,19,48,.96);border-bottom:2px solid var(--ink)}
+ nav ul{display:flex;justify-content:space-around;padding:0 6px}nav ul::before,nav ul::after{display:none}
+ nav a{padding:12px 4px;gap:0}nav a::before{display:none}nav a span{padding:0}
+ .hero{padding-top:90px}
+}
+@media(max-width:620px){.halves{grid-template-columns:1fr}.halves::before,.halves::after{display:none}
+ .halves div,.halves div+div{padding:10px 0 0}.skills{grid-template-columns:1fr}.chip{padding:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}h1{animation:none}.role::after{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- Layer 1: the hardware -->
+<svg class="layer hw" aria-hidden="true" focusable="false">
+ <defs><pattern id="pcb" width="200" height="200" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+   <path d="M0 40H70L100 70V140H200"/><path d="M40 0V90H0"/><path d="M130 0V40H200"/>
+   <path d="M100 140V200"/><path d="M150 200V160H200"/><path d="M0 170H60L80 150"/>
+   <rect x="120" y="85" width="40" height="30" rx="2"/>
+  </g>
+  <g fill="currentColor"><circle cx="70" cy="40" r="6"/><circle cx="40" cy="90" r="6"/><circle cx="130" cy="40" r="6"/><circle cx="100" cy="140" r="6"/><circle cx="80" cy="150" r="6"/><circle cx="150" cy="160" r="6"/></g>
+ </pattern></defs>
+ <rect width="100%" height="100%" fill="url(#pcb)"/>
+</svg>
+<!-- Layer 2: the software, revealed by the cursor -->
+<div class="layer sw" id="code" aria-hidden="true"></div>
+<div class="ring" id="ring" aria-hidden="true"></div>
+
+<nav aria-label="Sections"><ul>
+ <li><a href="#about"><span>about</span></a></li>
+ <li><a href="#projects"><span>projects</span></a></li>
+ <li><a href="#experience"><span>experience</span></a></li>
+ <li><a href="#skills"><span>skills</span></a></li>
+ <li><a href="#contact"><span>contact</span></a></li>
+</ul></nav>
+
+<main>
+ <section class="hero" id="about">
+  <h1>Harshini</h1>
+  <p class="tag">I build the board, and the code that runs on it.</p>
+  <p class="role" id="role">> building embedded systems</p>
+  <p class="sub">Third-year Electrical and Electronics Engineering student at KIT, working across embedded systems, IoT, robotics and power systems. CGPA 8.01.</p>
+  <div class="btns"><a class="btn" href="#projects">See projects</a><a class="btn alt" href="#contact">Get in touch</a></div>
+  <p class="hint"><b>green = hardware</b>, <i>coral = software</i>. Move your cursor to look through the board.</p>
+ </section>
+
+ <section id="projects">
+  <h2>Projects</h2>
+  <p class="lead">Every project has two halves: what I wired and what I wrote.</p>
+
+  <article class="chip">
+   <h3>DriveGuard AI</h3><p class="event">KONE ELEVATE'26</p>
+   <p>Real-time health monitoring for elevator drives.</p>
+   <div class="halves">
+    <div><small>Hardware</small>Elevator drive signals and sensing</div>
+    <div><small>Software</small>Live health scoring and fault alerts</div>
+   </div>
+  </article>
+
+  <article class="chip">
+   <h3>Motor Health Monitoring</h3><p class="event">Industrial IoT</p>
+   <p>Predictive monitoring that warns before a motor fails.</p>
+   <div class="halves">
+    <div><small>Hardware</small>Arduino UNO Q with motor sensing</div>
+    <div><small>Software</small>Edge Impulse model running on the device</div>
+   </div>
+  </article>
+
+  <article class="chip">
+   <h3>AquaSense AI</h3><p class="event">atomQUEST 2026, Track 2</p>
+   <p>Smart condition monitoring for water purifiers.</p>
+   <div class="halves">
+    <div><small>Hardware</small>Purifier sensing and prototype build</div>
+    <div><small>Software</small>AI model for early fault detection</div>
+   </div>
+  </article>
+
+  <article class="chip">
+   <h3>AgroLink Direct</h3><p class="event">Smart India Hackathon 2025</p>
+   <p>A marketplace that connects farmers directly to industry.</p>
+   <div class="halves">
+    <div><small>Hardware</small>Not needed here. This one is all software.</div>
+    <div><small>Software</small>Web marketplace for farmers and buyers</div>
+   </div>
+  </article>
+ </section>
+
+ <section id="experience">
+  <h2>Experience</h2>
+  <div class="row"><b>B.E. Electrical and Electronics Engineering</b><span>Kalaignar Karunanidhi Institute of Technology, 2024 to 2028</span></div>
+  <div class="row"><b>TANGEDCO</b><span>Internship at the state electricity utility</span></div>
+  <div class="row"><b>Sunshiv Electronic Solutions</b><span>Internship in PCB design</span></div>
+ </section>
+
+ <section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+   <div><h3>Hardware</h3><p>Embedded systems<br>IoT<br>Robotics<br>Power systems<br>PCB design</p></div>
+   <div><h3>Software</h3><p>Python<br>C<br>Java and OOPs<br>Data structures</p></div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <h2>Contact</h2>
+  <p class="lead">Open to internships and project collaborations.</p>
+  <div class="links">
+   <a href="mailto:kit28.24bee024@gmail.com">kit28.24bee024@gmail.com</a>
+   <a href="https://linkedin.com/in/harshini-savitha-74352a310">LinkedIn</a>
+   <a href="https://github.com/Harshini-1021">GitHub</a>
+  </div>
+ </section>
+</main>
+<footer>Harshini, EEE, KIT, Tamil Nadu</footer>
+
+<script>
+// code layer text
+(function(){
+ var L=['#include <Arduino.h>','void loop() { adc = analogRead(A0); }','if (rms > THRESH) raise_alert();','def score(window): return clf.predict(fft(window))','model = edge_impulse.load("motor")','GPIO.setup(17, GPIO.OUT)','while True: sample = read_sensor()','class Post { String title; }','uint16_t crc = crc16(buf, len);','for (int i = 0; i < N; i++) sum += x[i];','import numpy as np','PORTB |= (1 << PB5);','try: client.publish(topic, payload)','pwm.set_duty(0.45)','Serial.println(temp);'];
+ var out=[],i,k;
+ for(i=0;i<90;i++){k=(i*7)%L.length;out.push(' '.repeat((i*13)%9*3)+L[k]+'     '+L[(k+4)%L.length]+'     '+L[(k+9)%L.length])}
+ var c=document.getElementById('code'),d=document.createElement('div');d.textContent=out.join('\n');c.appendChild(d);window.codeIn=d;
+})();
+// cursor lens, drifts by itself until the first pointer move
+var root=document.documentElement,moved=false,ring=document.getElementById('ring');
+function lens(x,y){root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px');if(moved)ring.style.transform='translate('+x+'px,'+y+'px)'}
+addEventListener('pointermove',function(e){moved=true;ring.style.opacity=1;lens(e.clientX,e.clientY)});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){lens(innerWidth*.7,innerHeight*.35)}
+else{(function d(t){if(!moved)lens(innerWidth*(.55+.25*Math.sin(t/2600)),innerHeight*(.4+.22*Math.cos(t/3300)));requestAnimationFrame(d)})(0)}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// typing line in the hero
+var roles=['embedded systems','IoT devices','robots','power systems'],ri=0,ci=0,del=false,rl=document.getElementById('role');
+if(!reduce)(function t(){var w=roles[ri];rl.textContent='> building '+w.slice(0,ci);
+ if(!del&&ci<w.length){ci++;setTimeout(t,70)}else if(!del){del=true;setTimeout(t,1500)}
+ else if(ci>0){ci--;setTimeout(t,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(t,300)}})();
+// scroll: fill the bus line, drift the code layer
+function sc(){var m=root.scrollHeight-innerHeight;root.style.setProperty('--p',m>0?scrollY/m:0);if(window.codeIn&&!reduce)codeIn.style.transform='translateY('+(-scrollY*.15)+'px)'}
+addEventListener('scroll',sc,{passive:true});sc();
+// lens and ring grow over links and chips
+document.addEventListener('pointerover',function(e){var b=e.target.closest&&e.target.closest('a,.chip');root.style.setProperty('--r',b?'260px':'190px');ring.classList.toggle('big',!!b)});
+// active node on the bus nav
+var links=document.querySelectorAll('nav a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+</script>
+</body>
+</html>
